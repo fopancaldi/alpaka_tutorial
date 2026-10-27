@@ -16,7 +16,7 @@ include(CheckLanguage)
 include(FetchContent)
 
 if(CMAKE_BUILD_TYPE STREQUAL "")
-  set(CMAKE_BUILD_TYPE "Debug")
+  set(CMAKE_BUILD_TYPE Debug)
 endif()
 
 string(
@@ -34,9 +34,9 @@ target_include_directories(alpaka_tutorial
                            INTERFACE ${CMAKE_SOURCE_DIR}/include)
 add_library(alpaka_tutorial::alpaka_tutorial ALIAS alpaka_tutorial)
 
-set(alpaka_serial_flag "ALPAKA_ACC_CPU_B_SEQ_T_SEQ_ENABLED")
-set(alpaka_tbb_flag "ALPAKA_ACC_CPU_B_TBB_T_SEQ_ENABLED")
-set(alpaka_cuda_flag "ALPAKA_ACC_GPU_CUDA_ENABLED")
+set(alpaka_serial_flag ALPAKA_ACC_CPU_B_SEQ_T_SEQ_ENABLED)
+set(alpaka_tbb_flag ALPAKA_ACC_CPU_B_TBB_T_SEQ_ENABLED)
+set(alpaka_cuda_flag ALPAKA_ACC_GPU_CUDA_ENABLED)
 
 foreach(flag IN ITEMS alpaka_serial_flag alpaka_tbb_flag alpaka_cuda_flag)
   if(${${flag}})
