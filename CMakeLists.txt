@@ -1,12 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(
-  alpakaTutorial
-  VERSION 0.0.1
-  LANGUAGES CXX)
+project(alpakaTutorial VERSION 0.0.1 LANGUAGES CXX)
 
-set(DESIRED_ALPAKA_VERSION
-    2.1.1
-    CACHE STRING "Desired alpaka version")
+set(DESIRED_ALPAKA_VERSION 2.1.1 CACHE STRING "Desired alpaka version")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,17 +15,18 @@ if(CMAKE_BUILD_TYPE STREQUAL "")
 endif()
 
 string(
-  APPEND
-  CMAKE_CXX_FLAGS
+  APPEND CMAKE_CXX_FLAGS
   " -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wcast-qual"
   " -Wformat=2 -Wundef -Wshadow -Wcast-align -Wunused -Wnull-dereference"
   " -Wdouble-promotion -Wimplicit-fallthrough -Wextra-semi"
   " -Woverloaded-virtual -Wnon-virtual-dtor -Wold-style-cast")
-#string(APPEND CMAKE_CXX_FLAGS_DEBUG " -O0 -fsanitize=address,undefined -fno-omit-frame-pointer -g -pg")
+# string(APPEND CMAKE_CXX_FLAGS_DEBUG " -O0 -fsanitize=address,undefined
+# -fno-omit-frame-pointer -g -pg")
 
 add_library(alpaka_tutorial INTERFACE)
-target_include_directories(alpaka_tutorial
-                           INTERFACE ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(
+  alpaka_tutorial
+  INTERFACE ${CMAKE_SOURCE_DIR}/include)
 add_library(alpaka_tutorial::alpaka_tutorial ALIAS alpaka_tutorial)
 
 set(alpaka_serial_flag ALPAKA_ACC_CPU_B_SEQ_T_SEQ_ENABLED)
@@ -73,19 +69,20 @@ find_package(Boost QUIET CONFIG COMPONENTS atomic)
 if(Boost_FOUND)
   target_link_libraries(alpaka_tutorial INTERFACE Boost::atomic)
 else()
-  target_compile_definitions(alpaka_tutorial
-                             INTERFACE ALPAKA_HAS_STD_ATOMIC_REF)
+  target_compile_definitions(
+    alpaka_tutorial
+    INTERFACE ALPAKA_HAS_STD_ATOMIC_REF)
 endif()
 
 find_package(alpaka ${DESIRED_ALPAKA_VERSION} QUIET)
 if(NOT alpaka_FOUND)
-  FetchContent_Declare(
+  fetchcontent_declare(
     alpaka
     GIT_REPOSITORY https://github.com/alpaka-group/alpaka.git
     GIT_TAG ${DESIRED_ALPAKA_VERSION})
   block()
-  set(BUILD_TESTING OFF)
-  FetchContent_MakeAvailable(alpaka)
+    set(BUILD_TESTING OFF)
+    fetchcontent_makeavailable(alpaka)
   endblock()
 endif()
 target_link_libraries(alpaka_tutorial INTERFACE alpaka::alpaka)
