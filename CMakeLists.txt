@@ -26,8 +26,7 @@ string(
   " -Wformat=2 -Wundef -Wshadow -Wcast-align -Wunused -Wnull-dereference"
   " -Wdouble-promotion -Wimplicit-fallthrough -Wextra-semi"
   " -Woverloaded-virtual -Wnon-virtual-dtor -Wold-style-cast")
-string(APPEND CMAKE_CXX_FLAGS_DEBUG
-       " -O0 -fsanitize=address,undefined -fno-omit-frame-pointer -g -pg")
+#string(APPEND CMAKE_CXX_FLAGS_DEBUG " -O0 -fsanitize=address,undefined -fno-omit-frame-pointer -g -pg")
 
 add_library(alpaka_tutorial INTERFACE)
 target_include_directories(alpaka_tutorial
